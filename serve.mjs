@@ -1,0 +1,2 @@
+import http from 'node:http';import fs from 'node:fs';
+http.createServer((req,res)=>{if(req.url==='/'||req.url==='/parts-price/'||req.url==='/parts-price/index.html'){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});res.end(fs.readFileSync('dist/index.html'));}else{res.writeHead(404);res.end('Not found');}}).listen(4192,'127.0.0.1',()=>console.log('Local: http://127.0.0.1:4192/parts-price/'));
